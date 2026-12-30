@@ -1,0 +1,42 @@
+# Python virtual environments
+.venv/
+venv/
+.translation-venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.sqlite-wal
+*.sqlite-shm
+
+# Downloaded AI models
+models/
+*.gguf
+*.onnx
+*.safetensors
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
+*.zip
+
+# Operating system files
+Thumbs.db
+.DS_Store

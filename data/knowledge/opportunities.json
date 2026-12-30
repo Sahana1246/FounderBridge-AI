@@ -1,0 +1,68 @@
+
+[
+  {
+    "id": "KB001",
+    "name": "Udyam Registration",
+    "category": "Business Registration",
+    "description": "Free online MSME registration for qualifying micro, small and medium enterprises.",
+    "keywords": [
+      "msme",
+      "udyam",
+      "registration",
+      "small business",
+      "enterprise"
+    ],
+    "source": "https://udyamregistration.gov.in/Important.aspx",
+    "verified_on": "2026-12-28"
+  },
+  {
+    "id": "KB002",
+    "name": "FSSAI FoSCoS",
+    "category": "Food Business Compliance",
+    "description": "Official platform for food business registration and licensing. The applicable category depends on business eligibility criteria.",
+    "keywords": [
+      "food",
+      "chocolate",
+      "homemade",
+      "bakery",
+      "restaurant",
+      "catering",
+      "fssai",
+      "license"
+    ],
+    "source": "https://www.fssai.gov.in/business/about-foscos",
+    "verified_on": "2026-12-28"
+  },
+  {
+    "id": "KB003",
+    "name": "Pradhan Mantri MUDRA Yojana",
+    "category": "Business Finance",
+    "description": "Government programme supporting access to institutional credit for qualifying micro enterprises. Financing is subject to applicable conditions and lender assessment.",
+    "keywords": [
+      "funding",
+      "loan",
+      "finance",
+      "capital",
+      "mudra",
+      "micro enterprise"
+    ],
+    "source": "https://www.financialservices.gov.in/pradhan-mantri-mudra-yojana-pmmy",
+    "verified_on": "2026-12-28"
+  },
+  {
+    "id": "KB004",
+    "name": "National Single Window System",
+    "category": "Business Approvals",
+    "description": "Government platform that helps entrepreneurs identify potentially applicable central and state business approvals.",
+    "keywords": [
+      "approval",
+      "approvals",
+      "compliance",
+      "permission",
+      "license",
+      "registration"
+    ],
+    "source": "https://www.nsws.gov.in/about-us",
+    "verified_on": "2026-12-28"
+  }
+]

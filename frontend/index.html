@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>FounderBridge AI</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="branding">
+        <div class="logo">FB</div>
+
+        <div>
+            <h2>FounderBridge AI</h2>
+            <small>TEAM EQUINOVA</small>
+        </div>
+    </div>
+
+    <div class="header-actions">
+
+        <select id="language-select"
+                aria-label="Interface language">
+            <option value="English">English</option>
+            <option value="Kannada">ಕನ್ನಡ</option>
+        </select>
+
+        <span id="connection-status"
+              role="status">
+            Connecting...
+        </span>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+<details class="registration-card" id="registration-card">
+
+    <summary data-i18n="new_profile">
+        + Create New Business Profile
+    </summary>
+
+    <form id="registration-form">
+
+        <div class="form-grid">
+
+            <label>
+                <span data-i18n="full_name">Full Name</span>
+                <input name="name" type="text"
+                       minlength="2" maxlength="100" required>
+            </label>
+
+            <label>
+                <span data-i18n="location">Location</span>
+                <input name="location" type="text"
+                       maxlength="100" required>
+            </label>
+
+            <label>
+                <span data-i18n="preferred_language">
+                    Preferred Language
+                </span>
+
+                <select name="language">
+                    <option value="English">English</option>
+                    <option value="Kannada">ಕನ್ನಡ</option>
+                </select>
+            </label>
+
+            <label>
+                <span data-i18n="budget">Available Budget</span>
+                <input name="budget" type="number"
+                       min="0" step="0.01" required>
+            </label>
+
+            <label>
+                <span data-i18n="experience">Experience</span>
+
+                <select name="experience">
+                    <option value="Beginner"
+                            data-i18n="Beginner">Beginner</option>
+
+                    <option value="Intermediate"
+                            data-i18n="Intermediate">
+                        Intermediate
+                    </option>
+
+                    <option value="Experienced"
+                            data-i18n="Experienced">
+                        Experienced
+                    </option>
+                </select>
+            </label>
+
+            <label>
+                <span data-i18n="stage">Business Stage</span>
+
+                <select name="business_stage">
+                    <option value="Idea"
+                            data-i18n="Idea">Idea</option>
+
+                    <option value="Starting"
+                            data-i18n="Starting">Starting</option>
+
+                    <option value="Existing"
+                            data-i18n="Existing">Existing</option>
+
+                    <option value="Growing"
+                            data-i18n="Growing">Growing</option>
+                </select>
+            </label>
+
+            <label class="full-width">
+                <span data-i18n="business_idea">
+                    Business Idea
+                </span>
+
+                <textarea name="business_idea"
+                          minlength="5"
+                          maxlength="500"
+                          rows="3" required></textarea>
+            </label>
+
+            <label class="full-width">
+                <span data-i18n="challenge">
+                    Main Business Challenge
+                </span>
+
+                <textarea name="main_challenge"
+                          maxlength="500"
+                          rows="3" required></textarea>
+            </label>
+
+        </div>
+
+        <button type="submit"
+                id="register-button"
+                class="primary-button"
+                data-i18n="create_profile">
+            Create My Business Profile
+        </button>
+
+        <p id="registration-status"
+           role="status" aria-live="polite"></p>
+
+    </form>
+
+</details>
+
+
+    <section class="profile-selector">
+
+        <label for="profile-select"
+               data-i18n="select_profile">
+            Select Entrepreneur
+        </label>
+
+        <select id="profile-select"></select>
+
+    </section>
+
+    <section class="hero">
+
+        <span class="eyebrow" data-i18n="journey">
+            YOUR ENTREPRENEURIAL JOURNEY
+        </span>
+
+        <h1 id="welcome-message">
+            Welcome
+        </h1>
+
+        <p id="business-name"></p>
+
+        <div class="hero-stats">
+
+            <div>
+                <span data-i18n="budget">
+                    Available Budget
+                </span>
+                <h2 id="business-budget">—</h2>
+            </div>
+
+            <div>
+                <span data-i18n="stage">
+                    Business Stage
+                </span>
+                <h2 id="business-stage">—</h2>
+            </div>
+
+            <div>
+                <span data-i18n="experience">
+                    Experience
+                </span>
+                <h2 id="business-experience">—</h2>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="challenge-card">
+
+        <h3 data-i18n="challenge">
+            Your Main Challenge
+        </h3>
+
+        <p id="business-challenge">—</p>
+
+    </section>
+
+    <section class="toolkit">
+
+        <h2 data-i18n="toolkit">
+            Your Business Toolkit
+        </h2>
+
+        <p data-i18n="toolkit_description">
+            Everything you need to plan your business.
+        </p>
+
+        <div id="tool-grid" class="tool-grid"></div>
+
+    </section>
+
+<section class="module-panel" id="mentor-panel" hidden>
+
+    <div class="module-heading">
+
+        <div class="tool-icon">🤖</div>
+
+        <div>
+            <h2 data-i18n="mentor_title">
+                AI Co-Founder
+            </h2>
+
+            <p data-i18n="mentor_description">
+                Your personalized business mentor
+            </p>
+        </div>
+
+    </div>
+
+    <p id="mentor-context" class="mentor-context"></p>
+
+    <div id="mentor-conversation"
+         class="mentor-conversation"
+         aria-live="polite">
+    </div>
+
+    <form id="mentor-form">
+
+        <label for="mentor-question"
+               data-i18n="ask_mentor">
+            Ask your business question
+        </label>
+
+        <textarea id="mentor-question"
+                  minlength="5"
+                  maxlength="2000"
+                  rows="3"
+                  required></textarea>
+
+        <button type="submit"
+                class="primary-button"
+                id="mentor-send"
+                data-i18n="send_question">
+            Send Question
+        </button>
+
+    </form>
+
+    <p id="mentor-status" role="status"></p>
+
+    <p class="notice" data-i18n="mentor_disclaimer">
+        AI guidance may contain mistakes.
+        Verify important business decisions.
+    </p>
+
+</section>
+
+<section class="module-panel" id="finance-panel" hidden>
+
+    <div class="module-heading">
+
+        <div class="tool-icon">🧮</div>
+
+        <div>
+            <h2 data-i18n="finance_title">
+                Financial Simulator
+            </h2>
+
+            <p data-i18n="finance_description">
+                Understand your business finances
+            </p>
+        </div>
+
+    </div>
+
+    <form id="finance-form">
+
+        <div class="form-grid">
+
+            <label>
+                <span data-i18n="selling_price">
+                    Selling Price per Unit (₹)
+                </span>
+
+                <input type="number"
+                       name="selling_price"
+                       min="1" step="1"
+                       value="100" required>
+            </label>
+
+            <label>
+                <span data-i18n="variable_cost">
+                    Cost per Unit (₹)
+                </span>
+
+                <input type="number"
+                       name="variable_cost"
+                       min="0" step="1"
+                       value="80" required>
+            </label>
+
+            <label>
+                <span data-i18n="monthly_sales">
+                    Monthly Sales (Units)
+                </span>
+
+                <input type="number"
+                       name="monthly_sales"
+                       min="0" step="1"
+                       value="150" required>
+            </label>
+
+            <label>
+                <span data-i18n="fixed_expenses">
+                    Monthly Fixed Expenses (₹)
+                </span>
+
+                <input type="number"
+                       name="fixed_expenses"
+                       min="0" step="1"
+                       value="2500" required>
+            </label>
+
+        </div>
+
+        <button class="primary-button"
+                type="submit"
+                id="finance-calculate"
+                data-i18n="calculate_finances">
+            Calculate Finances
+        </button>
+
+    </form>
+
+    <p id="finance-status" role="status"></p>
+
+    <div id="finance-results"
+         class="finance-results"
+         aria-live="polite">
+    </div>
+
+    <p class="notice" data-i18n="finance_disclaimer">
+        These are projected financial results based
+        on your assumptions.
+    </p>
+
+</section>
+
+<section class="module-panel" id="twin-panel" hidden>
+
+    <div class="module-heading">
+
+        <div class="tool-icon">📊</div>
+
+        <div>
+            <h2 data-i18n="twin_title">
+                Business Digital Twin
+            </h2>
+
+            <p data-i18n="twin_description">
+                Explore different business outcomes
+            </p>
+        </div>
+
+    </div>
+
+    <form id="twin-form">
+
+        <div class="form-grid">
+
+            <label>
+                <span data-i18n="selling_price">
+                    Selling Price per Unit (₹)
+                </span>
+
+                <input type="number"
+                       name="selling_price"
+                       min="1" step="1"
+                       value="100" required>
+            </label>
+
+            <label>
+                <span data-i18n="variable_cost">
+                    Cost per Unit (₹)
+                </span>
+
+                <input type="number"
+                       name="variable_cost"
+                       min="0" step="1"
+                       value="80" required>
+            </label>
+
+            <label>
+                <span data-i18n="monthly_sales">
+                    Monthly Sales (Units)
+                </span>
+
+                <input type="number"
+                       name="monthly_sales"
+                       min="0" step="1"
+                       value="150" required>
+            </label>
+
+            <label>
+                <span data-i18n="fixed_expenses">
+                    Monthly Fixed Expenses (₹)
+                </span>
+
+                <input type="number"
+                       name="fixed_expenses"
+                       min="0" step="1"
+                       value="2500" required>
+            </label>
+
+        </div>
+
+        <button type="submit"
+                class="primary-button"
+                id="twin-simulate"
+                data-i18n="run_simulation">
+            Run Business Simulation
+        </button>
+
+    </form>
+
+    <p id="twin-status" role="status"></p>
+
+    <div id="twin-results"
+         class="finance-results"></div>
+
+    <div id="twin-chart" class="twin-chart"></div>
+
+    <div id="twin-risk"></div>
+
+    <p class="notice" data-i18n="twin_assumption">
+        Demand varies by 30% while prices and
+        costs remain constant.
+    </p>
+
+</section>
+
+<section class="module-panel" id="stress-panel" hidden>
+
+    <div class="module-heading">
+
+        <div class="tool-icon">🛡️</div>
+
+        <div>
+            <h2 data-i18n="stress_title">
+                Business Stress Tester
+            </h2>
+
+            <p data-i18n="stress_description">
+                Identify financial risks before launching
+            </p>
+        </div>
+
+    </div>
+
+    <form id="stress-form">
+
+        <div class="form-grid">
+
+            <label>
+                <span data-i18n="selling_price">
+                    Selling Price per Unit (₹)
+                </span>
+                <input type="number"
+                       name="selling_price"
+                       min="1" step="1"
+                       value="100" required>
+            </label>
+
+            <label>
+                <span data-i18n="variable_cost">
+                    Cost per Unit (₹)
+                </span>
+                <input type="number"
+                       name="variable_cost"
+                       min="0" step="1"
+                       value="80" required>
+            </label>
+
+            <label>
+                <span data-i18n="monthly_sales">
+                    Monthly Sales (Units)
+                </span>
+                <input type="number"
+                       name="monthly_sales"
+                       min="0" step="1"
+                       value="150" required>
+            </label>
+
+            <label>
+                <span data-i18n="fixed_expenses">
+                    Monthly Fixed Expenses (₹)
+                </span>
+                <input type="number"
+                       name="fixed_expenses"
+                       min="0" step="1"
+                       value="2500" required>
+            </label>
+
+        </div>
+
+        <label class="ai-option">
+
+            <input type="checkbox" name="include_ai">
+
+            <span data-i18n="include_ai_advice">
+                Include personalized AI advice
+            </span>
+
+        </label>
+
+        <button type="submit"
+                class="primary-button"
+                id="stress-analyze"
+                data-i18n="analyze_risks">
+            Analyze Business Risks
+        </button>
+
+    </form>
+
+    <p id="stress-status" role="status"></p>
+
+    <div id="stress-results"
+         class="finance-results"></div>
+
+    <div id="stress-guidance"></div>
+
+    <p class="notice" data-i18n="stress_disclaimer">
+        Risk assessment is based on financial
+        assumptions and does not guarantee success.
+    </p>
+
+</section>
+
+<section class="module-panel" id="opportunity-panel" hidden>
+
+    <div class="module-heading">
+
+        <div class="tool-icon">🧭</div>
+
+        <div>
+            <h2 data-i18n="opportunity_title">
+                Opportunity Navigator
+            </h2>
+
+            <p data-i18n="opportunity_description">
+                Discover relevant government resources
+            </p>
+        </div>
+
+    </div>
+
+    <form id="opportunity-form">
+
+        <div class="form-grid">
+
+            <label class="full-width">
+
+                <span data-i18n="opportunity_question">
+                    What information are you looking for?
+                </span>
+
+                <textarea name="question"
+                          rows="3"
+                          minlength="5"
+                          maxlength="500"
+                          required></textarea>
+
+            </label>
+
+        </div>
+
+        <label class="ai-option">
+
+            <input type="checkbox" name="include_ai">
+
+            <span data-i18n="include_ai_advice">
+                Include personalized AI advice
+            </span>
+
+        </label>
+
+        <button type="submit"
+                class="primary-button"
+                id="opportunity-search"
+                data-i18n="find_opportunities">
+            Find Opportunities
+        </button>
+
+    </form>
+
+    <p id="opportunity-status" role="status"></p>
+
+    <div id="opportunity-results"
+         aria-live="polite"></div>
+
+    <p class="notice" data-i18n="opportunity_disclaimer">
+        Verify eligibility and current requirements
+        through official government websites.
+    </p>
+
+</section>
+
+<section class="module-panel" id="execution-panel" hidden>
+
+    <div class="module-heading">
+
+        <div class="tool-icon">📋</div>
+
+        <div>
+            <h2 data-i18n="execution_title">
+                Execution Roadmap
+            </h2>
+
+            <p data-i18n="execution_description">
+                Your seven-day business action plan
+            </p>
+        </div>
+
+    </div>
+
+    <p id="execution-context" class="mentor-context"></p>
+
+    <button type="button"
+            class="primary-button"
+            id="execution-generate"
+            data-i18n="generate_roadmap">
+        Generate My Roadmap
+    </button>
+
+    <p id="execution-status" role="status"></p>
+
+    <div id="execution-summary"
+         class="finance-results"></div>
+
+    <div id="execution-tasks"></div>
+
+    <div id="execution-resources"></div>
+
+    <p class="notice" data-i18n="execution_disclaimer">
+        This roadmap is suggested guidance.
+        Verify actual business requirements.
+    </p>
+
+</section>
+
+    <p class="notice" data-i18n="prototype_notice">
+        Prototype dashboard. Tool interfaces are
+        being integrated.
+    </p>
+
+</main>
+
+<footer>
+    FounderBridge AI · Team EquiNova · GHCI 2027
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
